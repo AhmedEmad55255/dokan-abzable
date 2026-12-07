@@ -388,6 +388,22 @@
     window.scrollTo(0, 0);
   });
 
+
+  // product artwork: pull the sprite in once so <use href="#pXX"> resolves
+  fetch('./art.svg').then(function (r) {
+    if (!r.ok) throw new Error('art');
+    return r.text();
+  }).then(function (txt) {
+    var host = document.createElement('div');
+    host.setAttribute('aria-hidden', 'true');
+    host.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+    host.innerHTML = txt;
+    document.body.appendChild(host);
+    document.documentElement.classList.add('has-art');
+  }).catch(function () {
+    document.documentElement.classList.add('no-art');
+  });
+
   // boot
   if (!location.hash) location.hash = '#/';
   if (S.get().merchantId) vs.merchantId = S.get().merchantId;
