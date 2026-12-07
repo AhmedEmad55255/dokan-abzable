@@ -57,6 +57,12 @@ DZ.ui = (function () {
     return '<span class="pill ' + meta.tone + '">' + esc(meta.label) + '</span>';
   }
 
+  function art(p) {
+    var id = p && p.id ? p.id : '';
+    return '<svg class="art" aria-hidden="true" focusable="false"><use href="#' + id + '"/></svg>' +
+      '<span class="art-fb" aria-hidden="true">' + (p && p.emoji ? p.emoji : '') + '</span>';
+  }
+
   function productCard(p) {
     var shop = S.merchant(p.merchantId);
     var avail = S.available(p);
@@ -70,7 +76,7 @@ DZ.ui = (function () {
     return '' +
       '<a class="pcard' + (out ? ' out' : '') + '" href="#/c/p/' + p.id + '">' +
         badge +
-        '<div class="thumb" aria-hidden="true">' + p.emoji + '</div>' +
+        '<div class="thumb" aria-hidden="true">' + art(p) + '</div>' +
         '<div class="body">' +
           '<div class="name">' + esc(p.name) + '</div>' +
           '<div class="shop">' + esc(shop ? shop.name : '') + '</div>' +
@@ -141,6 +147,6 @@ DZ.ui = (function () {
 
   return {
     esc: esc, topbar: topbar, nav: nav, pill: pill, productCard: productCard,
-    empty: empty, stepper: stepper, toast: toast, timeline: timeline
+    empty: empty, stepper: stepper, toast: toast, timeline: timeline, art: art
   };
 })();
