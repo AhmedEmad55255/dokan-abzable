@@ -29,16 +29,16 @@ DZ.ui = (function () {
   function nav(role, active) {
     var items = role === 'merchant'
       ? [
-          { key: 'orders', href: '#/m/orders', ic: '🧾', label: 'الطلبات' },
-          { key: 'stock', href: '#/m/stock', ic: '📦', label: 'المخزون' },
-          { key: 'switch', href: '#/m', ic: '🔁', label: 'المحل' },
-          { key: 'exit', href: '#/', ic: '🏠', label: 'البداية' }
+          { key: 'orders', href: '#/m/orders', ic: art({ id: 'receipt', emoji: '🧾' }), label: 'الطلبات' },
+          { key: 'stock', href: '#/m/stock', ic: art({ id: 'box', emoji: '📦' }), label: 'المخزون' },
+          { key: 'switch', href: '#/m', ic: art({ id: 'shop', emoji: '🔁' }), label: 'المحل' },
+          { key: 'exit', href: '#/', ic: art({ id: 'home', emoji: '🏠' }), label: 'البداية' }
         ]
       : [
-          { key: 'home', href: '#/c', ic: '🛒', label: 'السوق' },
-          { key: 'cart', href: '#/c/cart', ic: '🧺', label: 'السلة' },
-          { key: 'orders', href: '#/c/orders', ic: '🧾', label: 'طلباتي' },
-          { key: 'exit', href: '#/', ic: '🏠', label: 'البداية' }
+          { key: 'home', href: '#/c', ic: art({ id: 'cart', emoji: '🛒' }), label: 'السوق' },
+          { key: 'cart', href: '#/c/cart', ic: art({ id: 'brand', emoji: '🧺' }), label: 'السلة' },
+          { key: 'orders', href: '#/c/orders', ic: art({ id: 'receipt', emoji: '🧾' }), label: 'طلباتي' },
+          { key: 'exit', href: '#/', ic: art({ id: 'home', emoji: '🏠' }), label: 'البداية' }
         ];
     var count = S.cartCount();
     var html = '<nav class="nav">';
