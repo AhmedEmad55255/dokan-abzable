@@ -10,9 +10,7 @@ var ASSETS = [
   './views-customer.js',
   './views-merchant.js',
   './app.js',
-  './manifest.webmanifest',
-  './icon-192.png',
-  './icon-512.png'
+  './manifest.webmanifest'
 ];
 
 self.addEventListener('install', function (e) {
