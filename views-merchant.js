@@ -149,7 +149,7 @@ DZ.views.merchant = (function () {
         '<div class="small bold" style="margin-bottom:4px">الأصناف</div>' +
         o.items.map(function (it) {
           return '<div class="citem">' +
-            '<div class="thumb" aria-hidden="true">' + it.emoji + '</div>' +
+            '<div class="thumb" aria-hidden="true">' + U.art(it) + '</div>' +
             '<div class="info"><div class="n">' + U.esc(it.name) + '</div>' +
               '<div class="m">' + S.egp(it.price) + ' / ' + U.esc(it.unit) + ' · ' + S.fmtQty(it.finalQty) + ' ' + U.esc(it.unit) + (it.weighted ? ' · بيتوزن' : '') + '</div></div>' +
             '<div class="bold" style="font-size:13.5px">' + S.egp(it.lineTotal) + '</div>' +
@@ -187,7 +187,7 @@ DZ.views.merchant = (function () {
         var avail = S.available(p);
         return '<div class="card" style="margin-bottom:10px">' +
           '<div class="row" style="gap:11px">' +
-            '<div class="thumb" style="width:46px;height:46px;border-radius:12px;background:var(--sand-100);display:grid;place-items:center;font-size:23px" aria-hidden="true">' + p.emoji + '</div>' +
+            '<div class="thumb" style="width:46px;height:46px;border-radius:12px;background:var(--sand-100);display:grid;place-items:center;font-size:23px" aria-hidden="true">' + U.art(p) + '</div>' +
             '<div style="flex:1;min-width:0">' +
               '<div class="bold" style="font-size:13.5px">' + U.esc(p.name) + '</div>' +
               '<div class="tiny muted">' + S.egp(p.price) + ' / ' + U.esc(p.unit) + ' · متاح ' + S.fmtQty(avail) + ' · محجوز ' + S.fmtQty(p.reserved) + '</div>' +
