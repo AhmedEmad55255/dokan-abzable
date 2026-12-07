@@ -15,7 +15,7 @@ DZ.views.merchant = (function () {
             return ['delivered', 'rejected', 'canceled'].indexOf(o.status) === -1;
           }).length;
           return '<button class="role-card" data-act="pick-merchant" data-id="' + m.id + '">' +
-            '<span class="glyph" aria-hidden="true">' + m.emoji + '</span>' +
+            '<span class="glyph" aria-hidden="true">' + U.art(m) + '</span>' +
             '<span style="flex:1">' +
               '<span class="t">' + U.esc(m.name) + '</span>' +
               '<span class="d">' + U.esc(m.tagline) + ' · ' + U.esc(m.area) + '</span>' +
