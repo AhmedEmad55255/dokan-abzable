@@ -111,7 +111,7 @@ DZ.views.customer = (function () {
 
     return U.topbar({ back: 'رجوع', title: p.name, sub: shop ? shop.name : '' }) +
     '<div class="screen pdp with-cta">' +
-      '<div class="pdp-hero" aria-hidden="true">' + p.emoji + '</div>' +
+      '<div class="pdp-hero" aria-hidden="true">' + U.art(p) + '</div>' +
       '<div class="row between" style="align-items:flex-start">' +
         '<div>' +
           '<h2>' + U.esc(p.name) + '</h2>' +
@@ -168,7 +168,7 @@ DZ.views.customer = (function () {
       '<div class="card">' +
         lines.map(function (l) {
           return '<div class="citem">' +
-            '<div class="thumb" aria-hidden="true">' + l.product.emoji + '</div>' +
+            '<div class="thumb" aria-hidden="true">' + U.art(l.product) + '</div>' +
             '<div class="info">' +
               '<div class="n">' + U.esc(l.product.name) + '</div>' +
               '<div class="m">' + S.egp(l.product.price) + ' / ' + U.esc(l.product.unit) + '</div>' +
@@ -322,7 +322,7 @@ DZ.views.customer = (function () {
         '<div class="small bold" style="margin-bottom:4px">الأصناف</div>' +
         o.items.map(function (it) {
           return '<div class="citem">' +
-            '<div class="thumb" aria-hidden="true">' + it.emoji + '</div>' +
+            '<div class="thumb" aria-hidden="true">' + U.art(it) + '</div>' +
             '<div class="info"><div class="n">' + U.esc(it.name) + '</div>' +
               '<div class="m">' + S.egp(it.price) + ' / ' + U.esc(it.unit) + ' · ' + S.fmtQty(it.finalQty) + ' ' + U.esc(it.unit) +
               (it.weighted && it.finalQty !== it.orderedQty ? '' : '') + '</div></div>' +
