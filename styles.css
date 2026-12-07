@@ -935,3 +935,15 @@ html.has-art .art { display: block; }
 html.has-art .art-fb { display: none; }
 .pdp-hero .art { max-width: 150px; max-height: 150px; }
 .citem .art { max-width: 44px; max-height: 44px; }
+
+/* chrome glyphs: inline, sized per context */
+.chip .art, .section-head .art, .mag .art, .icon-btn .art, .nav .ic .art, .glyph .art, .empty .big .art, .mark .art, .topbar .art { display: none; }
+html.has-art .chip .art { display: inline-block; width: 18px; height: 18px; max-width: 18px; max-height: 18px; vertical-align: -3px; }
+html.has-art .section-head .art { display: inline-block; width: 26px; height: 26px; max-width: 26px; max-height: 26px; vertical-align: -6px; }
+html.has-art .mag .art { display: inline-block; width: 18px; height: 18px; max-width: 18px; max-height: 18px; }
+html.has-art .icon-btn .art { display: inline-block; width: 24px; height: 24px; max-width: 24px; max-height: 24px; }
+html.has-art .nav .ic .art { display: inline-block; width: 24px; height: 24px; max-width: 24px; max-height: 24px; }
+html.has-art .glyph .art { display: inline-block; width: 40px; height: 40px; max-width: 40px; max-height: 40px; }
+html.has-art .empty .big .art { display: inline-block; width: 64px; height: 64px; max-width: 64px; max-height: 64px; }
+html.has-art .mark .art { display: inline-block; width: 64px; height: 64px; max-width: 64px; max-height: 64px; }
+html.has-art .topbar .art { display: inline-block; width: 24px; height: 24px; max-width: 24px; max-height: 24px; }
