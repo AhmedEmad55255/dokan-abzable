@@ -927,3 +927,11 @@ details.acc[open] summary::after { content: "－"; }
 .pcard .foot .price { font-size: 13px; min-width: 0; }
 .pcard .stepper button { width: 26px; height: 26px; font-size: 15px; }
 .pcard .stepper .q { min-width: 18px; font-size: 13px; }
+
+/* product artwork (SVG sprite) with the emoji kept as the fallback */
+.art { display: none; width: 100%; height: 100%; max-width: 66px; max-height: 66px; margin: auto; }
+.art-fb { display: inline; }
+html.has-art .art { display: block; }
+html.has-art .art-fb { display: none; }
+.pdp-hero .art { max-width: 150px; max-height: 150px; }
+.citem .art { max-width: 44px; max-height: 44px; }
