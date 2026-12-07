@@ -11,13 +11,13 @@ DZ.views.customer = (function () {
     return '' +
       '<div class="screen no-nav">' +
         '<div class="hero">' +
-          '<div class="mark" aria-hidden="true">🧺</div>' +
+          '<div class="mark" aria-hidden="true">' + U.art({ id: 'brand', emoji: '🧺' }) + '</div>' +
           '<h1>دكان أبو زعبل</h1>' +
           '<p>سوق الحي: بقالة وخضار من محلات أبو زعبل المعتمدة، وتوصيل لحد باب البيت. الدفع عند الاستلام.</p>' +
         '</div>' +
         '<div class="role-grid">' +
           '<button class="role-card" data-act="role" data-val="customer">' +
-            '<span class="glyph" aria-hidden="true">🛒</span>' +
+            '<span class="glyph" aria-hidden="true">' + U.art({ id: 'cart', emoji: '🛒' }) + '</span>' +
             '<span style="flex:1">' +
               '<span class="t">أنا عميل</span>' +
               '<span class="d">اتفرج على المنتجات، اطلب، وتابع طلبك</span>' +
@@ -25,7 +25,7 @@ DZ.views.customer = (function () {
             '<span class="chev" aria-hidden="true">‹</span>' +
           '</button>' +
           '<button class="role-card merchant" data-act="role" data-val="merchant">' +
-            '<span class="glyph" aria-hidden="true">🏪</span>' +
+            '<span class="glyph" aria-hidden="true">' + U.art({ id: 'shop', emoji: '🏪' }) + '</span>' +
             '<span style="flex:1">' +
               '<span class="t">أنا تاجر</span>' +
               '<span class="d">شوف الطلبات، اقبلها، وجهّزها، وحدّث المخزون</span>' +
@@ -71,7 +71,7 @@ DZ.views.customer = (function () {
         var items = list.filter(function (p) { return p.cat === c.id; });
         if (!items.length) return '';
         return '<section class="section">' +
-          '<div class="section-head"><h2>' + c.emoji + ' ' + U.esc(c.name) + '</h2>' +
+          '<div class="section-head"><h2>' + U.art(c) + ' ' + U.esc(c.name) + '</h2>' +
           '<span class="count">' + S.fmtNum(items.length) + ' منتج</span></div>' +
           '<div class="grid">' + items.map(U.productCard).join('') + '</div>' +
           '</section>';
@@ -81,18 +81,18 @@ DZ.views.customer = (function () {
     return U.topbar({
       title: 'دكان أبو زعبل',
       sub: 'أبو زعبل، القليوبية · ' + S.fmtNum(all.length) + ' منتج من محلين',
-      glyph: '🧺',
-      action: '<a class="icon-btn" href="#/c/cart" aria-label="السلة">🧺</a>'
+      glyph: U.art({ id: 'brand', emoji: '🧺' }),
+      action: '<a class="icon-btn" href="#/c/cart" aria-label="السلة">' + U.art({ id: 'brand', emoji: '🧺' }) + '</a>'
     }) +
     '<div class="screen">' +
       '<div class="search">' +
         '<input id="q" type="search" inputmode="search" placeholder="بتدور على إيه؟ طماطم، لبن، عيش…" value="' + U.esc(vs.search || '') + '" data-input="search" aria-label="ابحث في المنتجات">' +
-        '<span class="mag" aria-hidden="true">🔍</span>' +
+        '<span class="mag" aria-hidden="true">' + U.art({ id: 'search', emoji: '🔍' }) + '</span>' +
       '</div>' +
       '<div class="chips">' +
         '<button class="chip" data-act="cat" data-val="all" aria-pressed="' + (cat === 'all') + '">الكل</button>' +
         DZ.CATEGORIES.map(function (c) {
-          return '<button class="chip" data-act="cat" data-val="' + c.id + '" aria-pressed="' + (cat === c.id) + '">' + c.emoji + ' ' + U.esc(c.name) + '</button>';
+          return '<button class="chip" data-act="cat" data-val="' + c.id + '" aria-pressed="' + (cat === c.id) + '">' + U.art(c) + ' ' + U.esc(c.name) + '</button>';
         }).join('') +
       '</div>' +
       body +
@@ -153,7 +153,7 @@ DZ.views.customer = (function () {
     if (!lines.length) {
       return U.topbar({ back: 'رجوع', title: 'السلة' }) +
         '<div class="screen">' +
-          U.empty('🧺', 'السلة فاضية', 'اختار من منتجات المحلات وابدأ طلبك.',
+          U.empty(U.art({ id: 'brand', emoji: '🧺' }), 'السلة فاضية', 'اختار من منتجات المحلات وابدأ طلبك.',
             '<a class="btn primary" href="#/c">اتفرج على المنتجات</a>') +
         '</div>' + U.nav('customer', 'cart');
     }
@@ -202,7 +202,7 @@ DZ.views.customer = (function () {
     var lines = S.cartLines();
     if (!lines.length) {
       return U.topbar({ back: 'رجوع', title: 'إتمام الطلب' }) +
-        '<div class="screen">' + U.empty('🧺', 'السلة فاضية', 'ارجع اختار منتجات الأول.',
+        '<div class="screen">' + U.empty(U.art({ id: 'brand', emoji: '🧺' }), 'السلة فاضية', 'ارجع اختار منتجات الأول.',
           '<a class="btn primary" href="#/c">اتفرج على المنتجات</a>') + '</div>';
     }
     var addrs = S.addresses();
